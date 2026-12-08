@@ -15,23 +15,24 @@ function getComputerChoice() {
 
 function playRound(humanChoice, computerChoice) {
     
+
+    if (humanScore == 5 || computerScore == 5) {
+        return;
+    }
+
     let playerChoice = humanChoice.toLowerCase();
 
     if (playerChoice == computerChoice) {
-        /**console.log("Tie!");
-        */
         resultsDiv.textContent = 'Tie!';
     }
 
     else if (playerChoice == "rock") {
         if (computerChoice == "paper") {
-            // console.log("You lose! Paper beats rock.");
 
             resultsDiv.textContent = 'You lose! Paper beats rock.';
             computerScore++;
         }
         else {
-            // console.log("You win! Rock beats scissors.");
             resultsDiv.textContent = 'You win! Rock beats scissors.';
             humanScore++;
         }
@@ -39,64 +40,71 @@ function playRound(humanChoice, computerChoice) {
 
     else if (playerChoice == "paper") {
         if (computerChoice == "scissors") {
-            // console.log("You lose! Scissors beats paper.");
             resultsDiv.textContent = 'You lose! Scissors beats paper.';
             computerScore++;
         }
         else {
-            // console.log("You win! Paper beats rock.");
             resultsDiv.textContent = 'You win! Paper beats rock.';
             humanScore++;
         }
     }
     else {
         if (computerChoice == "rock") {
-            // console.log("You lose! Rock beats scissors.");
             resultsDiv.textContent = 'You lose! Rock beats scissors.';
             computerScore++;
         }
         else {
-            // console.log("You win! Paper beats rock.");
             resultsDiv.textContent = 'You win! Paper beats rock.';
             humanScore++;
         }
     }
 
-    scoreDiv.textContent = `Your score: ${humanScore}   Computer Score: ${computerScore}`;
+    updateHumanScore();
+    updateComputerScore();
 
-    if (humanScore == 5) {
-        scoreDiv.append('You win!');
-        humanScore = 0;
-        computerScore = 0;
+    if (humanScore == 5 || computerScore == 5) {
+
+        if (humanScore == 5) {
+        gameResult.textContent ='You win!';
+        // humanScore = 0;
+        // computerScore = 0;
+        }
+
+        else if (computerScore == 5) {
+             gameResult.textContent ='You lost!';
+            // humanScore = 0;
+            // computerScore = 0;
+        }
+
+        playAgainButton.hidden = false;
     }
-    else if (computerScore == 5) {
-        scoreDiv.append('You lost!');
-        humanScore = 0;
-        computerScore = 0;
-    }
+
+    
 }
 
-function playGame() {
+function updateHumanScore() {
+    humanScoreCounter.textContent = `Your score: ${humanScore}`;
+};
 
-    for (i = 0; i < 5; i++) {
-        playRound(getHumanChoice(), getComputerChoice());
-    }
+function updateComputerScore() {
+    computerScoreCounter.textContent = `Computer Score: ${computerScore}`;
 }
 
 let humanScore = 0;
 let computerScore = 0;
 
-/** 
-playGame();
 
-*/
-
-const resultsDiv = document.querySelector('#results');
+const resultsDiv = document.querySelector('#round-result');
 const scoreDiv = document.querySelector('#score');
+const humanScoreCounter = document.querySelector('#human-score');
+const computerScoreCounter = document.querySelector('#computer-score');
+const gameResult = document.querySelector('#game-result');
 
 const rockButton = document.querySelector('#rock');
 const paperButton = document.querySelector('#paper');
 const scissorButton = document.querySelector('#scissors');
+
+const playAgainButton = document.querySelector('#play-again');
 
 rockButton.addEventListener('click', ()=> {
     playRound('rock', getComputerChoice());
@@ -106,4 +114,14 @@ paperButton.addEventListener('click', ()=> {
 });
 scissorButton.addEventListener('click', ()=> {
     playRound('scissors', getComputerChoice());
+});
+playAgainButton.addEventListener('click', ()=> {
+    playAgainButton.hidden = true;
+    humanScore = 0;
+    computerScore = 0;
+    resultsDiv.textContent = '';
+    updateHumanScore();
+    updateComputerScore();
+    gameResult.textContent = '';
+    
 });
